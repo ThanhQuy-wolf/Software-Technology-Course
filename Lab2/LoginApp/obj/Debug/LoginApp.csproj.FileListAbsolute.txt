@@ -1,0 +1,10 @@
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.csproj.AssemblyReference.cache
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.Form1.resources
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.Properties.Resources.resources
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.csproj.GenerateResource.cache
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.csproj.CoreCompileInputs.cache
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\bin\Debug\LoginApp.exe.config
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\bin\Debug\LoginApp.exe
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\bin\Debug\LoginApp.pdb
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.exe
+C:\VS code\CongNghePhanMem\Lab2\LoginApp\obj\Debug\LoginApp.pdb

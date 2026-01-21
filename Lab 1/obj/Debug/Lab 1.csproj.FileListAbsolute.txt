@@ -1,0 +1,19 @@
+C:\VS code\CongNghePhanMem\Lab 1\bin\Debug\Lab 1.exe.config
+C:\VS code\CongNghePhanMem\Lab 1\bin\Debug\Lab 1.exe
+C:\VS code\CongNghePhanMem\Lab 1\bin\Debug\Lab 1.pdb
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab 1.csproj.AssemblyReference.cache
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form1.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Properties.Resources.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab 1.csproj.GenerateResource.cache
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab 1.csproj.CoreCompileInputs.cache
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab 1.exe
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab 1.pdb
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form2.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form3.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form4.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form5.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form6.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form7.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form8.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form9.resources
+C:\VS code\CongNghePhanMem\Lab 1\obj\Debug\Lab_1.Form10.resources
