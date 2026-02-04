@@ -1,0 +1,12 @@
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\BLL.dll
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\BLL.pdb
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\DAL.dll
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\EntityFramework.dll
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\DAL.pdb
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\DAL.dll.config
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\bin\Debug\EntityFramework.xml
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\obj\Debug\BLL.csproj.AssemblyReference.cache
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\obj\Debug\BLL.csproj.CoreCompileInputs.cache
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\obj\Debug\BLL.csproj.Up2Date
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\obj\Debug\BLL.dll
+C:\VS code\CongNghePhanMem\Lab3\Exer1App\BLL\obj\Debug\BLL.pdb

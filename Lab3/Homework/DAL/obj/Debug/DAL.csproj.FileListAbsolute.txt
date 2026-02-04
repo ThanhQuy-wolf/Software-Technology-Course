@@ -1,0 +1,12 @@
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\DAL.dll.config
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\DAL.dll
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\DAL.pdb
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\EntityFramework.dll
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\EntityFramework.SqlServer.dll
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\EntityFramework.xml
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\bin\Debug\EntityFramework.SqlServer.xml
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\obj\Debug\DAL.csproj.Up2Date
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\obj\Debug\DAL.dll
+C:\VS code\CongNghePhanMem\Lab3\Homework\DAL\obj\Debug\DAL.pdb

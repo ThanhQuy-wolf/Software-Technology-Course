@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../BLL/BLL.csproj" Id="3a53504a-3c4f-412d-9850-b28ded9dc817" />
+  <Project Path="../DAL/DAL.csproj" Id="0e40ad28-2ab7-45bb-8347-68e35caca72b" />
+  <Project Path="StudentManagementApp.csproj" Id="27535017-6ad8-452d-88eb-a3f7e5226629" />
+</Solution>

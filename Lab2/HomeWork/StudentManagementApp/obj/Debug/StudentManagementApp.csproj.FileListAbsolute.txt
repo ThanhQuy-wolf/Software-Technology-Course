@@ -1,0 +1,16 @@
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\bin\Debug\StudentManagementApp.exe.config
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\bin\Debug\StudentManagementApp.exe
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\bin\Debug\StudentManagementApp.pdb
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.csproj.AssemblyReference.cache
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.LoginForm.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.MainForm.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.Properties.Resources.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.csproj.GenerateResource.cache
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.csproj.CoreCompileInputs.cache
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.exe
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.pdb
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.StudentForm.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.CourseForm.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.InstructorForm.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.DepartmentForm.resources
+C:\VS code\CongNghePhanMem\Lab2\HomeWork\StudentManagementApp\obj\Debug\StudentManagementApp.StudentEnrollmentsForm.resources

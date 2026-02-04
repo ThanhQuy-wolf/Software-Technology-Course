@@ -1,0 +1,107 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|c:\\vs code\\congnghephanmem\\lab2\\homework\\studentmanagementapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|c:\\vs code\\congnghephanmem\\lab2\\homework\\studentmanagementapp\\studentenrollmentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|solutionrelative:studentenrollmentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|c:\\vs code\\congnghephanmem\\lab2\\homework\\studentmanagementapp\\studentenrollmentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27535017-6AD8-452D-88EB-A3F7E5226629}|StudentManagementApp.csproj|solutionrelative:studentenrollmentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T07:52:35.516Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "StudentEnrollmentsForm.cs",
+              "DocumentMoniker": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\StudentEnrollmentsForm.cs",
+              "RelativeDocumentMoniker": "StudentEnrollmentsForm.cs",
+              "ToolTip": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\StudentEnrollmentsForm.cs",
+              "RelativeToolTip": "StudentEnrollmentsForm.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowDwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T07:43:46.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StudentEnrollmentsForm.cs [Design]",
+              "DocumentMoniker": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\StudentEnrollmentsForm.cs",
+              "RelativeDocumentMoniker": "StudentEnrollmentsForm.cs",
+              "ToolTip": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\StudentEnrollmentsForm.cs [Design]",
+              "RelativeToolTip": "StudentEnrollmentsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T07:40:33.074Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\MainForm.cs",
+              "RelativeToolTip": "MainForm.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAiwDMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T15:57:04.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainForm.cs [Design]",
+              "DocumentMoniker": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "C:\\VS code\\CongNghePhanMem\\Lab2\\HomeWork\\StudentManagementApp\\MainForm.cs [Design]",
+              "RelativeToolTip": "MainForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T15:50:25.713Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
