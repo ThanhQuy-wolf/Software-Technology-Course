@@ -1,0 +1,67 @@
+@page "{id:int}"
+@model OrderManagementRazor.Pages.Orders.DetailsModel
+@{
+    ViewData["Title"] = $"Order #{Model.Order.OrderId}";
+    var total = Model.Order.OrderDetails.Sum(d => d.Quantity * d.UnitAmount);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-receipt"></i> Order #@Model.Order.OrderId</h2>
+    <div>
+        <a asp-page="Print" asp-route-id="@Model.Order.OrderId" class="btn btn-secondary" target="_blank">
+            <i class="bi bi-printer"></i> Print Order
+        </a>
+        <a asp-page="Index" class="btn btn-outline-secondary ms-2"><i class="bi bi-arrow-left"></i> Back</a>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">Order Information</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Order ID</dt>
+            <dd class="col-sm-9">#@Model.Order.OrderId</dd>
+            <dt class="col-sm-3">Order Date</dt>
+            <dd class="col-sm-9">@Model.Order.OrderDate.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">Agent</dt>
+            <dd class="col-sm-9">@Model.Order.Agent?.AgentName — @Model.Order.Agent?.Address</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">Order Details</div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-secondary">
+                <tr>
+                    <th>#</th>
+                    <th>Item</th>
+                    <th>Size</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-end">Unit Amount</th>
+                    <th class="text-end">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int seq = 1; }
+                @foreach (var detail in Model.Order.OrderDetails)
+                {
+                    <tr>
+                        <td>@seq++</td>
+                        <td>@detail.Item?.ItemName</td>
+                        <td><span class="badge bg-secondary">@detail.Item?.Size</span></td>
+                        <td class="text-center">@detail.Quantity</td>
+                        <td class="text-end">@detail.UnitAmount.ToString("N0")</td>
+                        <td class="text-end"><strong>@((detail.Quantity * detail.UnitAmount).ToString("N0"))</strong></td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot class="table-light">
+                <tr>
+                    <td colspan="5" class="text-end fw-bold">Total:</td>
+                    <td class="text-end fw-bold text-success fs-5">@total.ToString("N0") VND</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,172 @@
+@page
+@model OrderManagementRazor.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "Reports & Filters";
+}
+<h2 class="mb-4"><i class="bi bi-bar-chart"></i> Reports & Filters</h2>
+
+<!-- Section A: Best-Selling Items -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <i class="bi bi-trophy"></i> A. Best-Selling Items (Top 10)
+    </div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="BestItems">
+            <button type="submit" class="btn btn-primary mb-3"><i class="bi bi-search"></i> Load Report</button>
+        </form>
+        @if (Model.BestItems.Any())
+        {
+            <table class="table table-hover table-sm">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Rank</th>
+                        <th>Item Name</th>
+                        <th>Size</th>
+                        <th class="text-center">Total Qty Sold</th>
+                        <th class="text-end">Total Revenue (VND)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int rank = 1; }
+                    @foreach (var item in Model.BestItems)
+                    {
+                        <tr>
+                            <td>
+                                @if (rank == 1) { <span class="badge bg-warning text-dark">🥇 1</span> }
+                                else if (rank == 2) { <span class="badge bg-secondary">🥈 2</span> }
+                                else if (rank == 3) { <span class="badge bg-warning">🥉 3</span> }
+                                else { <span>@rank</span> }
+                            </td>
+                            <td>@item.ItemName</td>
+                            <td><span class="badge bg-secondary">@item.Size</span></td>
+                            <td class="text-center"><strong>@item.TotalQty</strong></td>
+                            <td class="text-end">@item.TotalRevenue.ToString("N0")</td>
+                        </tr>
+                        rank++;
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<!-- Section B: Items Purchased by a Specific Agent -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white">
+        <i class="bi bi-person-lines-fill"></i> B. Items Purchased by Agent
+    </div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="ItemsByAgent">
+            <div class="row g-2 align-items-end mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Select Agent</label>
+                    <select name="SelectedAgentId" class="form-select">
+                        <option value="">-- Select Agent --</option>
+                        @foreach (var agent in Model.Agents)
+                        {
+                            <option value="@agent.AgentId" @(Model.SelectedAgentId == agent.AgentId ? "selected" : "")>@agent.AgentName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100"><i class="bi bi-search"></i> Filter</button>
+                </div>
+            </div>
+        </form>
+        @if (Model.ItemsByAgent.Any())
+        {
+            <h6>Items ordered by: <strong>@Model.SelectedAgentName</strong></h6>
+            <table class="table table-hover table-sm">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Order #</th>
+                        <th>Order Date</th>
+                        <th>Item Name</th>
+                        <th>Size</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-end">Amount (VND)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.ItemsByAgent)
+                    {
+                        <tr>
+                            <td>#@row.OrderId</td>
+                            <td>@row.OrderDate</td>
+                            <td>@row.ItemName</td>
+                            <td><span class="badge bg-secondary">@row.Size</span></td>
+                            <td class="text-center">@row.Quantity</td>
+                            <td class="text-end">@row.Amount.ToString("N0")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot class="table-light">
+                    <tr>
+                        <td colspan="4" class="text-end fw-bold">Total:</td>
+                        <td class="text-center fw-bold">@Model.ItemsByAgent.Sum(r => r.Quantity)</td>
+                        <td class="text-end fw-bold">@Model.ItemsByAgent.Sum(r => r.Amount).ToString("N0")</td>
+                    </tr>
+                </tfoot>
+            </table>
+        }
+        else if (Model.SelectedAgentId > 0)
+        {
+            <div class="alert alert-info">No orders found for this agent.</div>
+        }
+    </div>
+</div>
+
+<!-- Section C: Agents Who Purchased a Specific Item -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">
+        <i class="bi bi-tag"></i> C. Agents Who Purchased an Item
+    </div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="AgentsByItem">
+            <div class="row g-2 align-items-end mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Select Item</label>
+                    <select name="SelectedItemId" class="form-select">
+                        <option value="">-- Select Item --</option>
+                        @foreach (var item in Model.Items)
+                        {
+                            <option value="@item.ItemId" @(Model.SelectedItemId == item.ItemId ? "selected" : "")>@item.ItemName (@item.Size)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-info w-100"><i class="bi bi-search"></i> Filter</button>
+                </div>
+            </div>
+        </form>
+        @if (Model.AgentsByItem.Any())
+        {
+            <h6>Agents who ordered: <strong>@Model.SelectedItemName</strong></h6>
+            <table class="table table-hover table-sm">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Agent Name</th>
+                        <th>Address</th>
+                        <th class="text-center">Total Qty Ordered</th>
+                        <th class="text-end">Total Spent (VND)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.AgentsByItem)
+                    {
+                        <tr>
+                            <td>@row.AgentName</td>
+                            <td>@row.Address</td>
+                            <td class="text-center"><strong>@row.TotalQty</strong></td>
+                            <td class="text-end">@row.TotalSpent.ToString("N0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else if (Model.SelectedItemId > 0)
+        {
+            <div class="alert alert-info">No agents have ordered this item.</div>
+        }
+    </div>
+</div>

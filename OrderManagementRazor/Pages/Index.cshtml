@@ -1,0 +1,24 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+<div class="jumbotron p-5 bg-light rounded">
+    <h1 class="display-5"><i class="bi bi-box-seam"></i> Order Management System</h1>
+    <p class="lead">Manage items, agents, and orders efficiently.</p>
+    <hr/>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <a asp-page="/Items/Index" class="btn btn-primary w-100"><i class="bi bi-tags"></i> Manage Items</a>
+        </div>
+        <div class="col-md-3">
+            <a asp-page="/Agents/Index" class="btn btn-success w-100"><i class="bi bi-people"></i> Manage Agents</a>
+        </div>
+        <div class="col-md-3">
+            <a asp-page="/Orders/Index" class="btn btn-warning w-100"><i class="bi bi-cart"></i> View Orders</a>
+        </div>
+        <div class="col-md-3">
+            <a asp-page="/Reports/Index" class="btn btn-info w-100"><i class="bi bi-bar-chart"></i> Reports</a>
+        </div>
+    </div>
+</div>

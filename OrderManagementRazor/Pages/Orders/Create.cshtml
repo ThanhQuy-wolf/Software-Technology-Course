@@ -1,0 +1,139 @@
+@page
+@model OrderManagementRazor.Pages.Orders.CreateModel
+@{
+    ViewData["Title"] = "New Order";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-cart-plus"></i> New Order</h2>
+    <a asp-page="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<form method="post" id="orderForm">
+    <!-- Order Header -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white"><i class="bi bi-info-circle"></i> Order Information</div>
+        <div class="card-body row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Order Date</label>
+                <input type="date" name="OrderDate" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+            </div>
+            <div class="col-md-8">
+                <label class="form-label fw-bold">Agent</label>
+                <select name="AgentId" class="form-select" required>
+                    <option value="">-- Select Agent --</option>
+                    @foreach (var agent in Model.Agents)
+                    {
+                        <option value="@agent.AgentId">@agent.AgentName</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Grid -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-list-ul"></i> Order Details</span>
+            <button type="button" class="btn btn-sm btn-success" onclick="addRow()">
+                <i class="bi bi-plus-circle"></i> Add Item
+            </button>
+        </div>
+        <div class="card-body p-0">
+            <table class="table mb-0" id="detailTable">
+                <thead class="table-secondary">
+                    <tr>
+                        <th style="width:40%">Item</th>
+                        <th style="width:15%">Size</th>
+                        <th style="width:15%">Qty</th>
+                        <th style="width:20%">Unit Amount (VND)</th>
+                        <th style="width:10%"></th>
+                    </tr>
+                </thead>
+                <tbody id="detailBody">
+                    <!-- Rows added by JS -->
+                </tbody>
+                <tfoot>
+                    <tr class="table-light">
+                        <td colspan="3" class="text-end fw-bold">Total:</td>
+                        <td class="fw-bold text-success" id="totalAmount">0</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Save Order</button>
+</form>
+
+<!-- Hidden item data for JS -->
+<script id="itemData" type="application/json">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items.Select(i => new { i.ItemId, i.ItemName, i.Size, i.Price })))
+</script>
+
+@section Scripts {
+<script>
+const items = JSON.parse(document.getElementById('itemData').textContent);
+let rowIndex = 0;
+
+function buildItemOptions(selectedId) {
+    return items.map(i =>
+        `<option value="${i.itemId}" data-price="${i.price}" data-size="${i.size}" ${i.itemId == selectedId ? 'selected' : ''}>${i.itemName}</option>`
+    ).join('');
+}
+
+function addRow() {
+    const tbody = document.getElementById('detailBody');
+    const tr = document.createElement('tr');
+    tr.id = `row_${rowIndex}`;
+    tr.innerHTML = `
+        <td>
+            <select name="Items[${rowIndex}].ItemId" class="form-select form-select-sm item-select" onchange="onItemChange(this, ${rowIndex})" required>
+                <option value="">-- Select --</option>
+                ${buildItemOptions(null)}
+            </select>
+        </td>
+        <td><input type="text" id="size_${rowIndex}" class="form-control form-control-sm" readonly placeholder="Auto" /></td>
+        <td><input type="number" name="Items[${rowIndex}].Quantity" class="form-control form-control-sm qty-input" value="1" min="1" onchange="calcTotal()" required /></td>
+        <td><input type="number" name="Items[${rowIndex}].UnitAmount" id="unit_${rowIndex}" class="form-control form-control-sm unit-input" step="1000" min="0" onchange="calcTotal()" required /></td>
+        <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="removeRow(${rowIndex})"><i class="bi bi-x"></i></button></td>
+    `;
+    tbody.appendChild(tr);
+    rowIndex++;
+    calcTotal();
+}
+
+function onItemChange(select, idx) {
+    const opt = select.options[select.selectedIndex];
+    const price = opt.getAttribute('data-price') || 0;
+    const size = opt.getAttribute('data-size') || '';
+    document.getElementById(`unit_${idx}`).value = price;
+    document.getElementById(`size_${idx}`).value = size;
+    calcTotal();
+}
+
+function removeRow(idx) {
+    const row = document.getElementById(`row_${idx}`);
+    if (row) row.remove();
+    calcTotal();
+}
+
+function calcTotal() {
+    let total = 0;
+    document.querySelectorAll('#detailBody tr').forEach(tr => {
+        const qty = parseFloat(tr.querySelector('.qty-input')?.value || 0);
+        const unit = parseFloat(tr.querySelector('.unit-input')?.value || 0);
+        total += qty * unit;
+    });
+    document.getElementById('totalAmount').textContent = total.toLocaleString('vi-VN');
+}
+
+// Add one row by default
+addRow();
+</script>
+}

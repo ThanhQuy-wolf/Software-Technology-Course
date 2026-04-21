@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model OrderManagementRazor.Pages.Items.DetailsModel
+@{
+    ViewData["Title"] = "Item Details";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-eye"></i> Item Details</h2>
+    <a asp-page="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+<div class="card shadow-sm" style="max-width:500px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Item ID</dt>
+            <dd class="col-sm-8">@Model.Item.ItemId</dd>
+            <dt class="col-sm-4">Item Name</dt>
+            <dd class="col-sm-8">@Model.Item.ItemName</dd>
+            <dt class="col-sm-4">Size</dt>
+            <dd class="col-sm-8"><span class="badge bg-secondary">@Model.Item.Size</span></dd>
+            <dt class="col-sm-4">Price</dt>
+            <dd class="col-sm-8"><strong>@Model.Item.Price.ToString("N0") VND</strong></dd>
+        </dl>
+        <a asp-page="Edit" asp-route-id="@Model.Item.ItemId" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit</a>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+@page "{id:int}"
+@model OrderManagementRazor.Pages.Orders.PrintModel
+@{
+    Layout = null;
+    var total = Model.Order.OrderDetails.Sum(d => d.Quantity * d.UnitAmount);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Order #@Model.Order.OrderId</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        @@media print {
+            .no-print { display: none !important; }
+            body { padding: 0; }
+        }
+        .header { border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
+        .company-name { font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="no-print mb-3">
+        <button onclick="window.print()" class="btn btn-primary"><i class="bi bi-printer"></i> Print</button>
+        <a href="/Orders/Details/@Model.Order.OrderId" class="btn btn-outline-secondary ms-2">Back</a>
+    </div>
+
+    <div class="header">
+        <div class="row">
+            <div class="col-8">
+                <div class="company-name">ORDER MANAGEMENT SYSTEM</div>
+                <div class="text-muted">Official Order Receipt</div>
+            </div>
+            <div class="col-4 text-end">
+                <h4>ORDER #@Model.Order.OrderId</h4>
+                <div>Date: <strong>@Model.Order.OrderDate.ToString("dd/MM/yyyy")</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-6">
+            <h6 class="text-muted">AGENT INFORMATION</h6>
+            <strong>@Model.Order.Agent?.AgentName</strong><br />
+            @Model.Order.Agent?.Address
+        </div>
+        <div class="col-6 text-end">
+            <h6 class="text-muted">ORDER SUMMARY</h6>
+            Total Items: <strong>@Model.Order.OrderDetails.Count</strong><br />
+            Total Qty: <strong>@Model.Order.OrderDetails.Sum(d => d.Quantity)</strong>
+        </div>
+    </div>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Item Name</th>
+                <th>Size</th>
+                <th class="text-center">Qty</th>
+                <th class="text-end">Unit Price (VND)</th>
+                <th class="text-end">Subtotal (VND)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int seq = 1; }
+            @foreach (var detail in Model.Order.OrderDetails)
+            {
+                <tr>
+                    <td>@seq++</td>
+                    <td>@detail.Item?.ItemName</td>
+                    <td>@detail.Item?.Size</td>
+                    <td class="text-center">@detail.Quantity</td>
+                    <td class="text-end">@detail.UnitAmount.ToString("N0")</td>
+                    <td class="text-end">@((detail.Quantity * detail.UnitAmount).ToString("N0"))</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-light">
+                <td colspan="5" class="text-end fw-bold fs-5">TOTAL:</td>
+                <td class="text-end fw-bold fs-5">@total.ToString("N0") VND</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="row mt-5">
+        <div class="col-6 text-center">
+            <div class="border-top pt-2 mt-5 mx-5">Agent Signature</div>
+        </div>
+        <div class="col-6 text-center">
+            <div class="border-top pt-2 mt-5 mx-5">Authorized By</div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <script>
+        window.onload = function() { window.print(); };
+    </script>
+</body>
+</html>
